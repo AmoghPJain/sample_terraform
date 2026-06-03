@@ -20,3 +20,11 @@ resource "aws_s3_bucket_acl" "acl" {
   bucket = aws_s3_bucket.my_S3bucket.id
   acl    = "private"
 }
+
+resource "aws_s3_bucket" "this" {
+  bucket = "amogh-s3bucket"
+
+  lifecycle {
+    prevent_destroy = true
+  }
+}
